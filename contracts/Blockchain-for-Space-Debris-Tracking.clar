@@ -277,3 +277,8 @@
     false
   )
 )
+
+(define-read-only (get-debris-age (debris-id uint))
+  (match (map-get? debris-registry debris-id)
+    debris-data (some (- stacks-block-height (get timestamp debris-data)))
+    none))

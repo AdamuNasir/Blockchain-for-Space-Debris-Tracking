@@ -1,5 +1,3 @@
-## 🌌 Overview
-
 A decentralized blockchain registry for tracking space debris positions, verified by authorized telescopes with tokenized incentives for cleanup missions.
 
 ## ✨ Features
@@ -8,6 +6,8 @@ A decentralized blockchain registry for tracking space debris positions, verifie
 - 🔭 **Telescope verification** - Only authorized telescopes can register/update debris
 - 🚨 **AI-enhanced alerts** - Automatic high-threat debris notifications
 - 💰 **Tokenized cleanup incentives** - Reward system for debris cleanup missions
+- 📊 **Real-time tracking** - Live position updates from verified sources
+- 📅 **Debris age calculator** - Get age of debris in block heights for temporal analysis
 - 📊 **Real-time tracking** - Live position updates from verified sources
 
 ## 🚀 Contract Functions
@@ -18,6 +18,8 @@ A decentralized blockchain registry for tracking space debris positions, verifie
 
 ### 🛸 Debris Management
 - `register-debris` - Register new debris object with position and velocity
+- `get-debris-info` - Get detailed debris information
+- `get-debris-age` - Get age of debris since registration
 - `update-debris-position` - Update debris coordinates and velocity
 - `get-debris-info` - Get detailed debris information
 
@@ -115,6 +117,8 @@ clarinet deploy
 - ✅ Reward withdrawals are authenticated
 - ✅ Input validation for coordinates and parameters
 
+- `get-total-reward-pool` - Available reward pool
+- `get-debris-age` - Age of specific debris in blocks
 ## 📈 Statistics
 
 - `get-debris-count` - Total registered debris objects
