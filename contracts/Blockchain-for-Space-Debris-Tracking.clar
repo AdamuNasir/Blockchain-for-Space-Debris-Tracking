@@ -282,3 +282,17 @@
   (match (map-get? debris-registry debris-id)
     debris-data (some (- stacks-block-height (get timestamp debris-data)))
     none))
+
+(define-public (transfer-debris-ownership (debris-id uint) (new-owner principal))
+  (let ((debris-data (unwrap! (map-get? debris-registry debris-id) ERR_DEBRIS_NOT_FOUND)))
+    (asserts! (is-eq tx-sender (get verified-by debris-data)) ERR_UNAUTHORIZED)
+    (asserts! (not (get is-cleaned debris-data)) ERR_DEBRIS_ALREADY_CLEANED)
+    (map-set debris-registry debris-id
+      (merge debris-data {
+        verified-by: new-owner,
+        last-updated: stacks-block-height
+      })
+    )
+    (ok true)
+  )
+)
