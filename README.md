@@ -125,6 +125,7 @@ clarinet deploy
 - `get-mission-count` - Total cleanup missions
 - `get-total-reward-pool` - Available reward pool
 - `is-telescope-authorized` - Check telescope authorization status
+- `calculate-collision-risk` - Calculate collision risk between two debris objects
 
 A decentralized blockchain registry for tracking space debris positions, verified by authorized telescopes with tokenized incentives for cleanup missions.
 
@@ -137,6 +138,7 @@ A decentralized blockchain registry for tracking space debris positions, verifie
 - 📊 **Real-time tracking** - Live position updates from verified sources
 - 📅 **Debris age calculator** - Get age of debris in block heights for temporal analysis
 - 🔄 **Debris ownership transfer** - Enable seamless transfer of debris verification rights between telescopes
+- ⚠️ **Collision risk assessment** - Advanced algorithm to quantify potential collision risks between debris objects
 - 📊 **Real-time tracking** - Live position updates from verified sources
 
 ## 🚀 Contract Functions
@@ -151,6 +153,7 @@ A decentralized blockchain registry for tracking space debris positions, verifie
 - `get-debris-age` - Get age of debris since registration
 - `update-debris-position` - Update debris coordinates and velocity
 - `transfer-debris-ownership` - Transfer debris verification rights to another telescope
+- `calculate-collision-risk` - Compute collision risk metric between two debris objects
 - `get-debris-info` - Get detailed debris information
 
 ### 🧹 Cleanup Missions
