@@ -127,6 +127,46 @@ clarinet deploy
 - `is-telescope-authorized` - Check telescope authorization status
 - `calculate-collision-risk` - Calculate collision risk between two debris objects
 
+## ✨ New Features
+
+- 🔗 **Debris Fragmentation Tracking** - Track parent-child relationships for debris fragments, enabling genealogy and evolution monitoring.
+
+### 🛸 Debris Management (Additions)
+
+- `register-debris-fragment` - Register a new debris fragment linked to an existing parent debris
+- `get-debris-parent` - Retrieve the parent ID of a given debris
+- `get-debris-fragments` - Get list of fragment IDs for a given debris
+
+### 🏗️ Data Structures (Additions)
+
+### Debris Relationships
+
+- `parent-id` - Optional parent debris ID
+- `fragments` - List of fragment debris IDs (max 10)
+
+### Usage Instructions (Additions)
+
+### 7️⃣ Register Debris Fragment
+
+```clarity
+(contract-call? .debris-tracker register-debris-fragment
+  u1                    ;; parent debris ID
+  "FRAGMENT-001"        ;; fragment name
+  12000 8000 5000       ;; x, y, z coordinates
+  -500 200 -100        ;; velocity components
+  u2 u6)               ;; size category, threat level
+```
+
+### 8️⃣ Query Debris Relationships
+
+```clarity
+;; Get parent of a debris
+(contract-call? .debris-tracker get-debris-parent u2)
+
+;; Get fragments of a debris
+(contract-call? .debris-tracker get-debris-fragments u1)
+```
+
 A decentralized blockchain registry for tracking space debris positions, verified by authorized telescopes with tokenized incentives for cleanup missions.
 
 ## ✨ Features

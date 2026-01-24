@@ -50,6 +50,14 @@
 (define-map cleanup-rewards principal uint)
 (define-map debris-alerts uint (list 10 principal))
 
+(define-map debris-relationships
+  uint
+  {
+    parent-id: (optional uint),
+    fragments: (list 10 uint)
+  }
+)
+
 (define-public (authorize-telescope (telescope principal))
   (begin
     (asserts! (is-eq tx-sender CONTRACT_OWNER) ERR_UNAUTHORIZED)
@@ -314,5 +322,77 @@
       })
     )
     (ok true)
+  )
+)
+
+(define-public (register-debris-fragment
+  (parent-id uint)
+  (object-name (string-ascii 64))
+  (x-coord int)
+  (y-coord int)
+  (z-coord int)
+  (vel-x int)
+  (vel-y int)
+  (vel-z int)
+  (size-cat uint)
+  (threat uint))
+  (let ((telescope-authorized (default-to false (map-get? authorized-telescopes tx-sender)))
+        (debris-id (+ (var-get debris-counter) u1))
+        (parent-data (unwrap! (map-get? debris-registry parent-id) ERR_DEBRIS_NOT_FOUND)))
+    (asserts! telescope-authorized ERR_TELESCOPE_NOT_AUTHORIZED)
+    (asserts! (and (>= size-cat u1) (<= size-cat u5)) ERR_INVALID_COORDINATES)
+    (asserts! (and (>= threat u1) (<= threat u10)) ERR_INVALID_COORDINATES)
+    (asserts! (not (get is-cleaned parent-data)) ERR_DEBRIS_ALREADY_CLEANED)
+    (map-set debris-registry debris-id
+      {
+        id: debris-id,
+        object-name: object-name,
+        x-coordinate: x-coord,
+        y-coordinate: y-coord,
+        z-coordinate: z-coord,
+        velocity-x: vel-x,
+        velocity-y: vel-y,
+        velocity-z: vel-z,
+        size-category: size-cat,
+        threat-level: threat,
+        verified-by: tx-sender,
+        timestamp: stacks-block-height,
+        is-cleaned: false,
+        last-updated: stacks-block-height
+      }
+    )
+    (var-set debris-counter debris-id)
+    (map-set telescope-rewards tx-sender (+ (default-to u0 (map-get? telescope-rewards tx-sender)) u10))
+    (let ((current-relationship (default-to {parent-id: none, fragments: (list)} (map-get? debris-relationships parent-id))))
+      (map-set debris-relationships parent-id
+        (merge current-relationship {
+          fragments: (unwrap! (as-max-len? (append (get fragments current-relationship) debris-id) u10) ERR_INVALID_COORDINATES)
+        })
+      )
+    )
+    (map-set debris-relationships debris-id {parent-id: (some parent-id), fragments: (list)})
+    (if (>= threat u7)
+      (begin
+        (map-set debris-alerts debris-id (list tx-sender))
+        (print {event: "high-threat-debris", debris-id: debris-id, threat-level: threat})
+        true
+      )
+      true
+    )
+    (ok debris-id)
+  )
+)
+
+(define-read-only (get-debris-parent (debris-id uint))
+  (match (map-get? debris-relationships debris-id)
+    relationship (get parent-id relationship)
+    none
+  )
+)
+
+(define-read-only (get-debris-fragments (debris-id uint))
+  (match (map-get? debris-relationships debris-id)
+    relationship (get fragments relationship)
+    (list)
   )
 )
